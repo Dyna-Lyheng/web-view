@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="X-UA-Compatible"
+      content="IE=edge"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <!-- font -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Battambang:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Moul&display=swap" rel="stylesheet"> -->
+    <!-- bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.3.2/axios.min.js"
+      integrity="sha512-NCiXRSV460cHD9ClGDrTbTaw0muWUBf/zB/yLzJavRsPNUl9ODkUVmUHsZtKu17XknhsGlmyVoJxLg/ZQQEeGA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <!-- vue -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <!--  -->
+    <link
+      rel="stylesheet"
+      href="<?=base_url('assets/app/warehouse/');?>style/news-feed.css"
+    />
+
+    <title>China</title>
+  </head>
+
+  <body>
+    <div id="app">
+      <div id="alert-bar">
+        <div
+          class="alert alert-success"
+          role="alert"
+        >
+          <span id="copied-name"></span> has copied to clipboard
+        </div>
+      </div>
+      <div class="container">
+        <!-- title -->
+        <div
+          class="title-top"
+          id="title-top"
+        >
+          <img
+            src="<?=base_url('assets/app/warehouse/');?>img/news-feed/china/china.jpg"
+            width="100%"
+            alt="img"
+          />
+        </div>
+
+        <!-- box rate -->
+        <div class="box-rate">
+          <br />
+          <div class="content-body">
+            <div class="row">
+              <div class="col-12 content-body-title">ភាពលេចធ្លោ</div>
+            </div>
+            <br />
+
+            <div
+              class="items-card-type"
+              style="display: flex; flex-direction: column; gap: 10px"
+            >
+              <!--  -->
+              <div class="banner-card-left">
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    margin-left: 20px;
+                  "
+                >
+                  <span class="font-kh-btb"
+                    >ដឹកជញ្ជូនតាមរយៈផ្លូវអាកាស​ ត្រឹមតែ</span
+                  >
+                  <span class="font-kh-btb-bold">២-៣ ថ្ងៃ</span>
+                </div>
+                <img
+                  height="90"
+                  src="<?=base_url('assets/app/warehouse/');?>img/news-feed/china/air.svg"
+                  alt="truck"
+                  style="position: absolute; right: 0"
+                />
+              </div>
+              <!--  -->
+
+              <!--  -->
+              <div class="banner-card-right">
+                <img
+                  height="70"
+                  src="<?=base_url('assets/app/warehouse/');?>img/news-feed/china/truck.svg"
+                  alt="truck"
+                  style="position: absolute; left: 0"
+                />
+                <!--  -->
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    margin-right: 20px;
+                  "
+                >
+                  <span class="font-kh-btb"
+                    >ដឹកជញ្ជូនតាមរយៈផ្លូវគោក ត្រឹមតែ</span
+                  >
+                  <span class="font-kh-btb-bold">១ សប្ដាហ៍</span>
+                </div>
+              </div>
+              <!--  -->
+
+              <!--  -->
+              <div class="banner-card-left">
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    margin-left: 20px;
+                  "
+                >
+                  <span class="font-kh-btb"
+                    >ដឹកជញ្ជូនតាមរយៈផ្លូវទឹក​ ត្រឹមតែ</span
+                  >
+                  <span class="font-kh-btb-bold">២ សប្ដាហ៍</span>
+                </div>
+                <img
+                  height="90"
+                  src="<?=base_url('assets/app/warehouse/');?>img/news-feed/china/ship.svg"
+                  alt="truck"
+                  style="position: absolute; right: 0"
+                />
+              </div>
+              <!--  -->
+
+              <!--  -->
+            </div>
+
+            <br />
+
+            <p class="font-kh-btb">
+              ខាងក្រុមហ៊ុន VTS យើងបច្ចុប្បន្នមានឃ្លាំងទទួលទំនិញផ្ទាល់ចំនួន 3
+              ទីតាំងធំៗដែលមានមូលដ្ឋាននៅក្រុង <b>Guangzhou​</b>, <b>Foshan</b> ,
+              <b>Yiwu</b>
+              ដោយផ្តល់ជម្រើសដឹកបានគ្រប់តម្រូវការតាមផ្លូវគោក ផ្លូវទឹក​
+              ផ្លូវអាកាស​​ និងទទួលដឹកចាប់ពី​
+              <span class="font-kh-btb-bold">ទំនិញរាយ កញ្ជប់តូចគិតជាគីឡូ</span>
+
+              និង​ទំនិញដុំគិតជាម៉ែត្រគីប ថែមទាំងអាច
+              <span class="font-kh-btb-bold">ម៉ៅដឹកទំនិញជាកុង-តឺន័រ </span
+              >ផងដែរ​។
+              <br />
+              សម្រាប់ការទិញទំនិញពីប្រទេសចិនមានច្រើនវិធីលោកអ្នកអាចធ្វើការទិញ
+              ដោយទាក់ទងអ្នកលក់ដោយផ្ទាល់ រឺក៏ចុចទិញតាមAppជាដើមុ។
+              លោកអ្នកអាចធ្វើការដោនឡតApp នឹង ធ្វើការបំពេញអាស័យដ្ឋានទទួល
+              ដូចខាងក្រោម :
+            </p>
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <!-- New Address -->
+            <div class="items">
+              <div
+                v-if="customerCode==='NoCode'"
+                v-for="(items) in address"
+              >
+                <div
+                  v-for="item in items.warehouse"
+                  class="item"
+                  data-bs-toggle="modal"
+                  data-bs-target="#staticBackdrop"
+                >
+                  <div
+                    aria-expanded="false"
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      align-items: center;
+                      justify-content: space-between;
+                      padding: 0 5px;
+                      cursor: pointer;
+                      height: 77px;
+                      position: relative;
+                    "
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 20px;
+                        margin-left: 74px;
+                      "
+                    >
+                      <div style="position: absolute; left: 0; bottom: 0">
+                        <img
+                          :src="items.status==='Land'?'<?=base_url('assets/app/warehouse/');?>img/type/land.svg':items.status=='Sea'?'<?=base_url('assets/app/warehouse/');?>img/type/sea.svg':'<?=base_url('assets/app/warehouse/');?>img/type/air.svg'"
+                          alt="logo"
+                          style="height: 74px"
+                        />
+                      </div>
+                      <div
+                        style="display: flex; flex-direction: column; gap: 5px"
+                      >
+                        <span style="font-size: 14px">{{item.title}}</span>
+                        <span
+                          style="
+                            font-size: 12px;
+                            font-weight: normal;
+                            color: #005ca6;
+                          "
+                          >click to get warehouse address</span
+                        >
+                      </div>
+                    </div>
+                    <div>
+                      <img
+                        class="collapse-icon-close"
+                        src="<?=base_url('assets/app/warehouse/');?>img/news-feed/chevron-down.svg"
+                        alt="icon"
+                        height="25px"
+                      />
+                      <img
+                        class="collapse-icon-open"
+                        src="<?=base_url('assets/app/warehouse/');?>img/news-feed/chevron-up.svg"
+                        alt="icon"
+                        height="25px"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--  -->
+              <div
+                v-else
+                v-for="(items,i) in address"
+              >
+                <div
+                  v-for="(item,j) in items.warehouse"
+                  class="item"
+                >
+                  <div
+                    data-bs-toggle="collapse"
+                    :data-bs-target="`#${i}-${j}`"
+                    aria-expanded="false"
+                    :aria-controls="`${i}-${j}`"
+                    style="
+                      display: flex;
+                      flex-direction: row;
+                      align-items: center;
+                      justify-content: space-between;
+                      padding: 0 5px;
+                      cursor: pointer;
+                      height: 77px;
+                      position: relative;
+                    "
+                  >
+                    <div
+                      style="
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 20px;
+                        margin-left: 74px;
+                      "
+                    >
+                      <div style="position: absolute; left: 0; bottom: 0">
+                        <img
+                          :src="items.status==='Land'?'<?=base_url('assets/app/warehouse/');?>img/type/land.svg':items.status=='Sea'?'<?=base_url('assets/app/warehouse/');?>img/type/sea.svg':'<?=base_url('assets/app/warehouse/');?>img/type/air.svg'"
+                          alt="logo"
+                          style="height: 74px"
+                        />
+                      </div>
+                      <div
+                        style="display: flex; flex-direction: column; gap: 5px"
+                      >
+                        <span style="font-size: 14px">{{item.title}}</span>
+                        <span
+                          style="
+                            font-size: 12px;
+                            font-weight: normal;
+                            color: #005ca6;
+                          "
+                        >
+                          click to get warehouse address
+                        </span>
+                      </div>
+                    </div>
+                    <div>
+                      <img
+                        class="collapse-icon-close"
+                        src="<?=base_url('assets/app/warehouse/');?>img/news-feed/chevron-down.svg"
+                        alt="icon"
+                        height="25px"
+                      />
+                      <img
+                        class="collapse-icon-open"
+                        src="<?=base_url('assets/app/warehouse/');?>img/news-feed/chevron-up.svg"
+                        alt="icon"
+                        height="25px"
+                      />
+                    </div>
+                  </div>
+                  <!--  -->
+                  <!--  -->
+                  <!--  -->
+                  <!--  -->
+                  <!-- collapse -->
+                  <div
+                    class="collapse"
+                    :id="`${i}-${j}`"
+                  >
+                    <div class="card-collapse">
+                      <!-- -->
+                      <!-- -->
+                      <!-- -->
+                      <div class="card-address-title">Shipping mark</div>
+                      <div class="card-address">
+                        <span> {{item.name}} </span>
+                        <img
+                          style="cursor: pointer"
+                          src="<?=base_url('assets/app/warehouse/');?>img/news-feed/copy.svg"
+                          @click="onCopyText(item.name,'Shipping mark')"
+                          alt="copy"
+                        />
+                      </div>
+                      <!-- -->
+                      <!-- -->
+                      <!-- -->
+                      <div class="card-address-title">Number</div>
+                      <div class="card-address">
+                        <span v-html="item?.number"> </span>
+                        <img
+                          style="cursor: pointer"
+                          src="<?=base_url('assets/app/warehouse/');?>img/news-feed/copy.svg"
+                          @click="onCopyText(item.number,'Number')"
+                          alt="copy"
+                        />
+                      </div>
+                      <!-- -->
+                      <!-- -->
+                      <!-- -->
+                      <div class="card-address-title">Address</div>
+                      <div class="card-address">
+                        <span> {{item.address}} </span>
+                        <img
+                          style="cursor: pointer"
+                          src="<?=base_url('assets/app/warehouse/');?>img/news-feed/copy.svg"
+                          @click="onCopyText(item.address,'Address')"
+                          alt="copy"
+                        />
+                      </div>
+                      <!-- -->
+                      <!-- -->
+                      <!-- -->
+                      <div class="card-address-title">English</div>
+                      <div class="card-address">
+                        <span> {{item.englishVer}} </span>
+                        <img
+                          style="cursor: pointer"
+                          src="<?=base_url('assets/app/warehouse/');?>img/news-feed/copy.svg"
+                          @click="onCopyText(item.englishVer,'English')"
+                          alt="copy"
+                        />
+                      </div>
+                      <!-- -->
+                      <!-- -->
+                      <!-- -->
+                      <div class="card-address-title">Zip Code</div>
+                      <div class="card-address">
+                        <span> {{item.zipCode}} </span>
+                        <img
+                          style="cursor: pointer"
+                          src="<?=base_url('assets/app/warehouse/');?>img/news-feed/copy.svg"
+                          @click="onCopyText(item.zipCode,'Zip Code')"
+                          alt="copy"
+                        />
+                      </div>
+                      <!--  -->
+                      <div v-if="item?.other?.length">
+                        ទម្រង់អាសយដ្ឋានក្នុង App នានា
+                      </div>
+                      <div
+                        v-if="item?.other?.length"
+                        style="
+                          display: flex;
+                          flex-direction: row;
+                          gap: 10px;
+                          overflow-x: scroll;
+                          padding-bottom: 10px;
+                        "
+                      >
+                        <div
+                          v-for="app in item.other"
+                          :style="`background-color: #${app.color}80;
+                          border-radius:8px;
+                          display:flex;
+                          justify-content: space-between;
+                          min-width:180px !important;
+                          overflow:hidden;
+                          align-items: center;
+                          cursor:pointer;
+                          `"
+                          @click="openAppAddress(app?.url)"
+                        >
+                          <div
+                            style="
+                              display: flex;
+                              flex-direction: column;
+                              padding: 8px;
+                            "
+                          >
+                            <div
+                              style="
+                                display: flex;
+                                flex-direction: row;
+                                gap: 5px;
+                                align-items: center;
+                              "
+                            >
+                              <b> {{app?.title}} </b>
+                              <img
+                                src="<?=base_url('assets/app/warehouse/');?>img/news-feed/arrow.svg"
+                                height="14px"
+                              />
+                            </div>
+                            <span>អាសយដ្ឋាន</span>
+                          </div>
+                          <img
+                            :src="app.icon"
+                            height="46.44px"
+                          />
+                        </div>
+                      </div>
+                      <!--  -->
+                    </div>
+                  </div>
+                  <!--  -->
+                  <!--  -->
+                  <!--  -->
+                </div>
+              </div>
+            </div>
+            <!--  -->
+            <!--  -->
+            <!--  -->
+
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <!--  -->
+            <br />
+            <p class="font-kh-btb">
+              បើសិនលោកអ្នកមិនទាន់ចេះទិញ រឺ បង្កើត Account យើងខ្ញុំមានផ្ដល់ការ
+              ប្រឹក្សា នឹង ដោះស្រាយរាល់បញ្ហា និង ឧបសគ្គជូនលោកអ្នកដោយឥតគិត ថ្លៃ។
+              សូមទាក់ទងមកកាន់យើងខ្ញុំ
+              <i>
+                <a :href="`tel:${phone1}`">{{phone1}}</a>
+              </i>
+              |
+              <i>
+                <a :href="`tel:${phone2}`">{{phone2}}</a>
+              </i>
+              ឬទាក់ទងមកកាន់ Telegram ឬ Messenger ខាងក្រោម​ :
+            </p>
+          </div>
+        </div>
+
+        <!--  -->
+        <!-- Modal -->
+        <div
+          class="modal fade"
+          id="staticBackdrop"
+          data-bs-keyboard="false"
+          tabindex="-1"
+          aria-labelledby="staticBackdropLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div
+              class="modal-content"
+              style="
+                background-color: rgba(0, 0, 0, 0.8);
+                color: white;
+                border-radius: 16px;
+              "
+            >
+              <div
+                class="modal-body"
+                style="padding: 32px 24px 36px 24px"
+              >
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 16px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #e7e7e7;
+                  "
+                >
+                  <span style="font-family: 'Battambang', cursive">
+                    សូមធ្វើការ Log In ​ជាមុនសិន
+                  </span>
+                  <span style="font-family: 'Battambang', cursive">
+                    ​ដើម្បីទទួលបានអាស័យដ្ឋានឃ្លាំងរបស់VTS
+                  </span>
+                </div>
+                <div class="d-grid gap-2">
+                  <button
+                    style="
+                      margin-top: 16px;
+                      border-radius: 16px;
+                      font-size: 16px;
+                      padding: 7px 71.5px 11px 71.5px;
+                    "
+                    type="button"
+                    class="btn btn-primary"
+                    data-bs-dismiss="modal"
+                    @click="onModalCustomerNoCode"
+                  >
+                    Log in to account
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--  -->
+        <!--  -->
+        <!--  -->
+
+        <div class="container bottom-fix">
+          <!-- contact us -->
+          <div class="contact-us">
+            <span>Contact us now!</span>
+            <a
+              :href="telegramLink"
+              id="link-telegram-china"
+              target="_blank"
+            >
+              <img
+                height="40px"
+                src="<?=base_url('assets/app/warehouse/');?>img/news-feed/telegram-icon.svg"
+                alt="img"
+              />
+            </a>
+            <a
+              :href="messengerLink"
+              id="link-messenger-china"
+              target="_blank"
+            >
+              <img
+                height="40px"
+                src="<?=base_url('assets/app/warehouse/');?>img/news-feed/messenger-icon.svg"
+                alt="img"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--  -->
+    <!--  -->
+    <!--  -->
+
+    <script>
+      const { ref, createApp, onMounted } = Vue
+      //
+      createApp({
+        setup() {
+          //
+          const customerCode = ref("NoCode")
+          //
+          const phone1 = ref("0963 987 987")
+          const phone2 = ref("077 987 987")
+          const telegramLink = ref("https://t.me/VTS999")
+          const messengerLink = ref("https://m.me/cambodialogistics")
+          //
+          const address = ref([])
+          //
+          // methods
+          const onModalCustomerNoCode = () => {
+            console.log("no code")
+            GoToLogin.postMessage("login")
+          }
+          //
+          const onCopyText = (txt = "", name = "") => {
+            // console.log("copied : ", txt, name);
+            document.getElementById("copied-name").innerHTML = name
+            navigator.clipboard.writeText(txt)
+            const alertMsg = document.getElementById("alert-bar")
+            alertMsg.style.top = "82%"
+            //
+            setTimeout(() => {
+              alertMsg.style.top = "120%"
+            }, 2000)
+          }
+          //
+          const getAddress = async () => {
+            const urlParams = await new URLSearchParams(window.location.search)
+            customerCode.value =
+              (await urlParams.get("customer_code")) || "NoCode"
+            //
+            // console.log(res.value.data?.result?.China)
+            // address.value = await res.value?.data?.result?.China
+            //
+            // console.log(customerCode.value)
+
+            await axios
+              .get("https://app.khmini.com/api_v14/warehouse", {
+                headers: {
+                  customer_code: customerCode.value,
+                },
+              })
+              .then((res) => {
+                console.log(res)
+                address.value = res?.data?.result?.China
+              })
+              .catch((error) => {
+                console.log(error)
+              })
+          }
+          //
+          const openAppAddress = (url = null) => {
+            if (!url) return
+            console.log(url)
+            window.location.href = url
+          }
+          // hook
+          onMounted(() => {
+            //
+            getAddress()
+          })
+          //
+          return {
+            phone1,
+            phone2,
+            telegramLink,
+            messengerLink,
+            //
+            address,
+            customerCode,
+            //
+            onModalCustomerNoCode,
+            onCopyText,
+            openAppAddress,
+          }
+        },
+      }).mount("#app")
+    </script>
+  </body>
+</html>

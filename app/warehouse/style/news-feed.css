@@ -1,0 +1,235 @@
+* {
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: #f6f5f5;
+  /* background-color: red; */
+}
+
+#alert-bar {
+  position: fixed;
+  width: 90%;
+  margin: 2% 5%;
+  z-index: 999;
+  transition: all 0.4s ease-in-out;
+  top: 120%;
+}
+
+.font-kh-btb {
+  font-family: "Battambang", cursive;
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.font-kh-btb-bold {
+  font-family: "Battambang", cursive;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.container {
+  text-align: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.title-top {
+  font-size: 16px;
+  font-weight: 500;
+  padding-bottom: 15px;
+}
+
+.box-rate {
+  background: #ffffff;
+  font-size: 14px;
+  text-align: left;
+  border-radius: 10px;
+  font-weight: 600;
+  margin: 0 10px;
+  margin-bottom: 90px;
+}
+
+.box-rate .top {
+  padding: 10px 20px;
+  color: white;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  background: linear-gradient(89.97deg,
+      #164c9c 38.64%,
+      rgba(22, 76, 156, 0.4) 107.04%);
+}
+
+.box-rate .content-body {
+  padding: 10px;
+  /* background-color: red; */
+}
+
+.content-body-title {
+  text-align: center;
+  font-family: "Battambang", cursive;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.box-rate .content-body .items {
+  display: flex;
+  flex-direction: column;
+  /* gap: 25px; */
+}
+
+.box-rate .content-body .items .item {
+  /* background-color: lightblue; */
+  background-color: #f6faff;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.contact-us {
+  /* margin-top: 2px; */
+  background: white;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0px 25px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bottom-fix {
+  position: fixed;
+  bottom: 0;
+  box-shadow: 0px -0.5px 8px 0px #00000026;
+}
+
+.card-collapse {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-address-title {
+  padding-left: 10px;
+}
+
+.card-address {
+  background-color: white;
+  padding: 15.5px 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+div[aria-expanded="true"] .collapse-icon-open {
+  display: block;
+}
+
+div[aria-expanded="false"] .collapse-icon-open {
+  display: none;
+}
+
+div[aria-expanded="true"] .collapse-icon-close {
+  display: none;
+}
+
+div[aria-expanded="false"] .collapse-icon-close {
+  display: block;
+}
+
+.banner-card-left {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 84px;
+  background: linear-gradient(90.11deg,
+      #ffa100 0.1%,
+      rgba(255, 175, 38, 0) 108.08%);
+  border-radius: 12px;
+}
+
+.banner-card-right {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: end;
+  height: 84px;
+  background: linear-gradient(-90.11deg,
+      #ffa100 0.1%,
+      rgba(255, 175, 38, 0) 108.08%);
+
+  border-radius: 12px;
+}
+
+.banner-card-text {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.banner-card-text .card-text {
+  padding: 20px 2px;
+  width: 50%;
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* background-color: red; */
+  border: 1px solid #f29a00;
+  border-radius: 12px;
+}
+
+/*  */
+.banner-card-text-vn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.banner-card-text-vn .card-text {
+  padding: 20px 5px;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* background-color: red; */
+  border: 1px solid #f29a00;
+  border-radius: 12px;
+}
+
+/*  */
+.banner-card-text-usa {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.banner-card-text-usa .card-text {
+  padding: 20px 5px;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* background-color: red; */
+  border: 1px solid #f29a00;
+  border-radius: 12px;
+}
+
+a {
+  text-decoration: none !important;
+}

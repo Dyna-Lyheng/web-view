@@ -1,0 +1,40 @@
+/*  */
+/* .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+} */
+ body{
+    background: rgba(246, 245, 245, 1);
+
+ }
+ .box-video{
+    margin-bottom: 30px;
+ }
+#player{
+    width: 328px;
+    height: 180px;
+    margin: auto;
+    border-radius: 8px 8px 0px 0px;
+}
+.video-teach{
+    width: 328px;
+    margin: auto;
+    background-color: white;
+    box-shadow: 1px 0px 5px #ccc;
+    height:260px;
+    border-radius: 8px;
+   
+}
+#bottom-song-title{
+    transform: translateY(20px);
+    text-align: justify;
+    padding: 0 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

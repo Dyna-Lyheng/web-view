@@ -1,0 +1,6 @@
+/* .hidden{
+    display: none;
+} */
+.slide-down {
+    transition: top 0.5s ease-in-out;
+}

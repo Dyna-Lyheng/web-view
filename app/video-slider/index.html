@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="km">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Tutorial</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Khmer, Arial, sans-serif;
+        background: transparent;
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .snap-item {
+        transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        flex-shrink: 0;
+        width: 150px;
+        min-height: 320px;
+        cursor: pointer;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .snap-item.active {
+        transform: scale(1.06);
+      }
+
+      .snap-item.inactive {
+        transform: scale(0.9);
+      }
+
+      .snap-label {
+        transition:
+          transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+          font-size 0.25s ease;
+        font-family: Khmer, sans-serif;
+        line-height: 1.2;
+      }
+
+      .snap-item.active .snap-label {
+        transform: scale(1.08);
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .snap-item.inactive .snap-label {
+        transform: scale(0.96);
+        font-size: 13px;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(100%);
+        }
+
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      .share-drawer {
+        animation: slideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+      }
+
+      .z-8999 {
+        z-index: 8999;
+      }
+
+      .z-9999 {
+        z-index: 9999;
+      }
+    </style>
+  </head>
+
+  <body style="display: none">
+      <div class="w-full">
+            <div class="w-full rounded-2xl overflow-hidden">
+              <!-- Header -->
+              <div class="flex items-center pt-2 absolute z-40 top-0 left-0">
+        <a
+          id="youtubeLink"
+          href="https://www.youtube.com/@VTS_Express"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Visit our YouTube channel"
+          class="block cursor-pointer"
+        >
+          <img
+            src="./assets/Quick-message.png"
+            alt="Logo"
+            class="w-40 object-contain"
+          />
+        </a>
+      </div>
+        <!-- Carousel -->
+        <div
+          id="videoScroll"
+          class="no-scrollbar w-full min-h-[360px] pb-3 flex items-center gap-2 overflow-x-auto touch-auto px-[calc(50%-88px)]"
+          style="
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-top: 75px;
+          "
+        ></div>
+
+        <!-- Steps -->
+        <div class="px-3">
+          <p
+            class="text-[16px] font-bold text-gray-900 mb-2"
+            style="font-family: Khmer, sans-serif"
+          >
+            <img
+              src="./assets/tips.svg"
+              alt="Lamp"
+              class="inline-block w-[70px] h-[40px] mr-1"
+            />
+          </p>
+
+          <div id="stepsBox"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div
+      id="fullscreenModal"
+      class="fixed inset-0 z-50 bg-black hidden items-center justify-center"
+    >
+      <div
+        id="modalInner"
+        style="
+          position: relative;
+          width: 100vw;
+          height: 100vh;
+          background: #000;
+        "
+      >
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+          "
+        >
+          <iframe
+            id="youtubeFrame"
+            width="100%"
+            height="100%"
+            src=""
+            title="YouTube video"
+            frameborder="0"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <button
+          type="button"
+          id="closeBtn"
+          class="absolute top-10 right-5 border border-white/35 rounded-full text-white bg-black/50 w-12 h-12 flex items-center justify-center cursor-pointer"
+          aria-label="Back"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="shareBtn"
+          class="absolute bottom-3 left-5 z-9989 rounded-full text-white px-9 py-6 flex items-center justify-center cursor-pointer"
+          aria-label="Share"
+        ></button>
+
+        <div
+          id="shareDrawer"
+          class="fixed inset-0 z-9999 hidden items-end bg-black/40 backdrop-blur-[2px]"
+        >
+          <div
+            class="share-drawer w-full bg-white rounded-t-3xl px-5 pt-3 pb-8 shadow-2xl"
+          >
+            <div class="mx-auto mb-4 w-10 h-1 rounded-full bg-gray-300"></div>
+
+            <div class="flex items-center gap-2 mb-4">
+              <img
+                src="./assets/Frame.svg"
+                alt="Copy"
+                class="w-5 h-5 object-contain"
+              />
+              <span class="text-lg text-gray-900">Share youtube link</span>
+            </div>
+
+            <div
+              class="flex items-center gap-2 bg-[#D2E5FF33] rounded-xl px-4 py-2"
+            >
+              <span
+                id="shareLinkText"
+                class="flex-1 text-sm text-gray-600 truncate"
+              ></span>
+
+              <button
+                type="button"
+                id="copyBtn"
+                class="shrink-0 bg-[#D2E5FF] hover:bg-[#b3bfef] text-[#000000] text-sm px-4 py-3 rounded-lg transition-colors"
+              >
+                Copy link
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ✅ fallback video data if AJAX empty/error
+      const fallbackVideos = [
+        // {
+        //   id: 1,
+        //   badge: "26:00",
+        //   label: "1.របៀបបង្កើតគណនី",
+        //   videoUrl: "https://www.youtube.com/shorts/CLbEPoByZfc",
+        //   steps:
+        //     "00:26-ចូលទៅកាន់កន្លែងបញ្ចូលអាសយដ្ឋាន 01:12-ចូលយក Address ក្នុង VTS App 01:58-បំពេញព័ត៌មាន",
+        //   poster: "./assets/psd chor2.png",
+        // },
+        // {
+        //   id: 2,
+        //   badge: "02:22",
+        //   label: "2.បំពេញអាសយដ្ឋាន",
+        //   videoUrl: "https://www.youtube.com/shorts/_sBRk9ADpK8",
+        //   steps:
+        //     "00:36-ដើម្បីធ្វើការទិញ 01:02-ចូលទៅកាន់ VTS App 02:38-ចុចលើទំនិញដែលចង់បានហូវ",
+        //   poster: "./assets/psd chor2.png",
+        // },
+      ];
+
+      let videos = [];
+      let activeIndex = 1;
+      let fullscreenIndex = null;
+      let isScrolling = false;
+      let isProgrammaticScroll = false;
+      let scrollStopTimer = null;
+      let programmaticScrollTimer = null;
+      let copiedTimer = null;
+
+      const videoScroll = document.getElementById("videoScroll");
+      const stepsBox = document.getElementById("stepsBox");
+      const fullscreenModal = document.getElementById("fullscreenModal");
+      const modalInner = document.getElementById("modalInner");
+      const youtubeFrame = document.getElementById("youtubeFrame");
+      const closeBtn = document.getElementById("closeBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const shareDrawer = document.getElementById("shareDrawer");
+      const shareLinkText = document.getElementById("shareLinkText");
+      const copyBtn = document.getElementById("copyBtn");
+
+      // ✅ get iframe params
+      const params = new URLSearchParams(window.location.search);
+      const warehouse = params.get("warehouse") || "foshan";
+      const way = params.get("way") || "land";
+      const customer_code = params.get("customer_code") || "7022PR";
+      const app = params.get("app") || "1688";
+
+      // ✅ API URL
+      const API_HOST = "https://app.khmini.com";
+      const API_URL = `${API_HOST}/app/videos/?warehouse=${encodeURIComponent(warehouse)}&way=${encodeURIComponent(way)}&customer_code=${encodeURIComponent(customer_code)}&app=${encodeURIComponent(app)}`;
+
+      function hideAllVideo() {
+        document.body.style.display = "none";
+      }
+
+      function showAllVideo() {
+        document.body.style.display = "block";
+      }
+
+      function normalizeYouTubeUrl(url) {
+        try {
+          const parsed = new URL(url);
+
+          if (
+            parsed.hostname.includes("youtube.com") &&
+            parsed.pathname.startsWith("/shorts/")
+          ) {
+            const id = parsed.pathname.split("/").filter(Boolean)[1];
+
+            if (id) {
+              return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+            }
+          }
+
+          if (
+            parsed.hostname.includes("youtube.com") &&
+            parsed.searchParams.get("v")
+          ) {
+            return `https://www.youtube.com/embed/${parsed.searchParams.get("v")}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+          }
+
+          if (parsed.hostname.includes("youtu.be")) {
+            const id = parsed.pathname.replace("/", "");
+
+            if (id) {
+              return `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+            }
+          }
+
+          return url;
+        } catch {
+          return url;
+        }
+      }
+
+      // ✅ CHANGED: fix image from API
+      function fixImageUrl(url) {
+        if (!url) return "./assets/psd chor2.png";
+
+        const value = String(url).trim();
+
+        if (value.startsWith("http://") || value.startsWith("https://")) {
+          return value;
+        }
+
+        if (value.startsWith("./") || value.startsWith("../")) {
+          return value;
+        }
+
+        if (value.startsWith("/")) {
+          return `${API_HOST}${value}`;
+        }
+
+        return `${API_HOST}/${value}`;
+      }
+
+      // ✅ CHANGED: get list from many API response formats
+      function getApiVideoList(json) {
+        if (Array.isArray(json)) return json;
+
+        if (Array.isArray(json.data)) return json.data;
+        if (Array.isArray(json.videos)) return json.videos;
+        if (Array.isArray(json.result)) return json.result;
+        if (Array.isArray(json.items)) return json.items;
+
+        if (json.data && Array.isArray(json.data.videos)) {
+          return json.data.videos;
+        }
+
+        if (json.data && Array.isArray(json.data.items)) {
+          return json.data.items;
+        }
+
+        if (json.data && Array.isArray(json.data.data)) {
+          return json.data.data;
+        }
+
+        return [];
+      }
+
+      // ✅ CHANGED: map API fields to video object
+      function formatVideoData(list) {
+        return (Array.isArray(list) ? list : [])
+          .map((v, index) => {
+            const videoUrl =
+              v.videoUrl ||
+              v.video_url ||
+              v.video_link ||
+              v.youtube_link ||
+              v.link ||
+              v.url ||
+              "";
+
+            return {
+              id: v.id || index + 1,
+              badge:
+                v.badge ||
+                v.duration ||
+                v.video_time ||
+                v.time ||
+                "00:00",
+              label:
+                v.label ||
+                v.title ||
+                v.video_title ||
+                v.name ||
+                `Video ${index + 1}`,
+              videoUrl: videoUrl,
+              steps:
+                v.steps ||
+                v.description ||
+                v.tip ||
+                v.tips ||
+                v.video_tip ||
+                "",
+              poster: fixImageUrl(
+                v.poster ||
+                  v.image ||
+                  v.thumbnail ||
+                  v.video_thumbnail ||
+                  v.photo ||
+                  v.cover,
+              ),
+            };
+          })
+          .filter((v) => v.videoUrl);
+      }
+
+      // ✅ CHANGED: loop data from API_URL
+      async function loadVideos() {
+        try {
+          const res = await fetch(API_URL, {
+            method: "GET",
+            headers: {
+              Accept: "application/json",
+            },
+          });
+
+          const json = await res.json();
+          const list = getApiVideoList(json);
+
+          console.log("API_URL:", API_URL);
+          console.log("API video response:", json);
+          console.log("API video list:", list);
+
+          videos = formatVideoData(list);
+
+          if (!videos.length) {
+            videos = fallbackVideos;
+          }
+        } catch (err) {
+          console.error("Load videos error:", err);
+          videos = fallbackVideos;
+        }
+
+        activeIndex = videos.length > 1 ? 1 : 0;
+
+        renderVideos();
+        renderSteps();
+
+        setTimeout(() => {
+          const items = videoScroll.querySelectorAll(".snap-item");
+          const target = items[activeIndex];
+
+          if (target) {
+            target.scrollIntoView({
+              behavior: "auto",
+              inline: "center",
+              block: "nearest",
+            });
+          }
+        }, 50);
+      }
+
+      function renderVideos() {
+        videoScroll.innerHTML = "";
+
+        if (!videos.length) {
+          hideAllVideo();
+          stepsBox.innerHTML = "";
+          return;
+        }
+
+        showAllVideo();
+
+        videos.forEach((v, i) => {
+          const item = document.createElement("div");
+          item.className = `snap-item ${i === activeIndex ? "active" : "inactive"}`;
+
+          item.innerHTML = `
+            <div class="w-full h-full rounded-xl overflow-hidden relative bg-gradient-to-br from-orange-400 to-orange-600 border-2 border-white shadow-[0_4px_12px_rgba(0,0,0,0.12)]">
+              <img src="${v.poster}" onerror="this.src='./assets/psd chor2.png'" alt="${v.label}" class="w-full h-full object-cover" />
+
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <button
+                  type="button"
+                  class="play-btn"
+                  data-index="${i}"
+                  aria-label="Play video"
+                  style="
+                    background-color: transparent;
+                    width: 70px;
+                    height: 70px;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: none;
+                    cursor: pointer;
+                    pointer-events: auto;
+                    padding: 20px;
+                  "
+                >
+                  <div
+                    style="
+                      width: 44px;
+                      height: 44px;
+                      border-radius: 50%;
+                      background: rgba(0,0,0,0.15);
+                      backdrop-filter: blur(1px);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      border: none;
+                      cursor: pointer;
+                      pointer-events: auto;
+                      padding: 20px;
+                    "
+                  >
+                    <div
+                      style="
+                        width: 0;
+                        height: 0;
+                        border-top: 9px solid transparent;
+                        border-bottom: 9px solid transparent;
+                        border-left: 16px solid white;
+                        margin-left: 4px;
+                        pointer-events: none;
+                      "
+                    ></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <p class="snap-label text-center text-[15px] text-gray-700 font-bold mt-2">
+              ${v.label}
+            </p>
+          `;
+
+          item.addEventListener("click", () => {
+            if (isScrolling) return;
+            centerSlide(i);
+          });
+
+          videoScroll.appendChild(item);
+        });
+
+        document.querySelectorAll(".play-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+
+            if (isScrolling) return;
+
+            const i = Number(btn.dataset.index);
+
+            if (i !== activeIndex || isProgrammaticScroll) {
+              centerSlide(i);
+              return;
+            }
+
+            openFullscreen(i);
+          });
+        });
+      }
+
+      function renderSteps() {
+        const activeVideo = videos[activeIndex] || videos[0];
+
+        if (!activeVideo || !activeVideo.steps) {
+          stepsBox.innerHTML = "";
+          return;
+        }
+
+        const rawSteps = String(activeVideo.steps);
+
+        const escapeHtml = (str) =>
+          String(str)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#39;");
+
+        const parseSteps = (value) => {
+          if (!value || typeof value !== "string") return [];
+
+          const normalized = value
+            .replace(/\\n/g, "\n")
+            .replace(/\r\n/g, "\n")
+            .replace(/\r/g, "\n")
+            .replace(/\s+/g, " ")
+            .trim();
+
+          const parts = normalized
+            .split(/(?=\d{2}:\d{2}-)/g)
+            .map((part) => part.trim())
+            .filter(Boolean);
+
+          return parts.map((part) => {
+            const match = part.match(/^(\d{2}:\d{2})-(.+)$/);
+
+            if (!match) {
+              return { time: "", rawDesc: part };
+            }
+
+            return {
+              time: match[1],
+              rawDesc: match[2].trim(),
+            };
+          });
+        };
+
+        const stepList = parseSteps(rawSteps);
+
+        stepsBox.innerHTML = stepList
+          .map((step) => {
+            const safeTime = escapeHtml(step.time || "");
+            const rawDesc = String(step.rawDesc || "");
+
+            const timeHtml = safeTime
+              ? `<span class="text-[#1f6fe5] font-medium me-1">${safeTime}</span>`
+              : "";
+
+            const urlRegex = /(https?:\/\/\S+)/gi;
+
+            const contentHtml = rawDesc
+              .split(urlRegex)
+              .filter((part) => part !== "")
+              .map((part) => {
+                if (/^https?:\/\/\S+$/i.test(part)) {
+                  const safeUrl = escapeHtml(part);
+
+                  return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-[#1890ff] underline font-medium">Link.youtube</a>`;
+                }
+
+                return `<span>${escapeHtml(part)}</span>`;
+              })
+              .join("");
+
+            return `
+              <div
+                class="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-1 text-[14px] leading-[1.45] text-[#0e1830] mb-2"
+                style="font-family: Khmer, sans-serif;"
+              >
+                <span class="whitespace-nowrap">
+                  នាទី ${timeHtml} -
+                </span>
+
+                <span class="min-w-0 break-words text-[#262626]">
+                  ${contentHtml}
+                </span>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function updateActiveClasses() {
+        const items = videoScroll.querySelectorAll(".snap-item");
+
+        items.forEach((item, i) => {
+          item.classList.toggle("active", i === activeIndex);
+          item.classList.toggle("inactive", i !== activeIndex);
+        });
+
+        renderSteps();
+      }
+
+      function centerSlide(index) {
+        activeIndex = index;
+        updateActiveClasses();
+
+        const items = videoScroll.querySelectorAll(".snap-item");
+        const target = items[index];
+
+        if (!target) return;
+
+        isProgrammaticScroll = true;
+
+        if (programmaticScrollTimer) {
+          clearTimeout(programmaticScrollTimer);
+        }
+
+        target.scrollIntoView({
+          behavior: "smooth",
+          inline: "center",
+          block: "nearest",
+        });
+
+        programmaticScrollTimer = setTimeout(() => {
+          isProgrammaticScroll = false;
+        }, 500);
+      }
+
+      function handleScroll() {
+        if (isProgrammaticScroll) return;
+
+        isScrolling = true;
+
+        if (scrollStopTimer) {
+          clearTimeout(scrollStopTimer);
+        }
+
+        scrollStopTimer = setTimeout(() => {
+          isScrolling = false;
+        }, 120);
+
+        const center = videoScroll.scrollLeft + videoScroll.clientWidth / 2;
+        let closest = 0;
+        let minDist = Infinity;
+
+        const items = videoScroll.querySelectorAll(".snap-item");
+
+        items.forEach((item, i) => {
+          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+          const dist = Math.abs(center - itemCenter);
+
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+
+        if (closest !== activeIndex) {
+          activeIndex = closest;
+          updateActiveClasses();
+        }
+      }
+
+      function openFullscreen(index) {
+        fullscreenIndex = index;
+
+        const video = videos[index];
+
+        if (!video) return;
+
+        youtubeFrame.src = normalizeYouTubeUrl(video.videoUrl);
+        shareLinkText.textContent = video.videoUrl;
+        copyBtn.textContent = "Copy link";
+
+        fullscreenModal.classList.remove("hidden");
+        fullscreenModal.classList.add("flex");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeFullscreen() {
+        fullscreenIndex = null;
+
+        youtubeFrame.src = "";
+        shareDrawer.classList.add("hidden");
+        shareDrawer.classList.remove("flex");
+
+        fullscreenModal.classList.add("hidden");
+        fullscreenModal.classList.remove("flex");
+
+        document.body.style.overflow = "";
+        copyBtn.textContent = "Copy link";
+      }
+
+      function sendYoutubeCommand(command) {
+        if (!youtubeFrame || !youtubeFrame.contentWindow) return;
+
+        youtubeFrame.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: command,
+            args: [],
+          }),
+          "*",
+        );
+      }
+
+      function pauseFullscreenVideo() {
+        sendYoutubeCommand("pauseVideo");
+      }
+
+      function resumeFullscreenVideo() {
+        sendYoutubeCommand("playVideo");
+      }
+
+      function copyLink() {
+        if (fullscreenIndex === null) return;
+
+        const url = videos[fullscreenIndex]?.videoUrl || "";
+
+        navigator.clipboard
+          .writeText(url)
+          .then(() => {
+            copyBtn.textContent = "Copied!";
+
+            if (copiedTimer) clearTimeout(copiedTimer);
+
+            copiedTimer = setTimeout(() => {
+              copyBtn.textContent = "Copy link";
+            }, 2000);
+          })
+          .catch(() => {});
+      }
+
+      videoScroll.addEventListener("scroll", handleScroll);
+
+      fullscreenModal.addEventListener("click", closeFullscreen);
+
+      modalInner.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+
+      closeBtn.addEventListener("click", closeFullscreen);
+
+      shareBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        pauseFullscreenVideo();
+
+        shareDrawer.classList.remove("hidden");
+        shareDrawer.classList.add("flex");
+
+        if (fullscreenIndex !== null) {
+          shareLinkText.textContent = videos[fullscreenIndex]?.videoUrl || "";
+        }
+      });
+
+      shareDrawer.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        shareDrawer.classList.add("hidden");
+        shareDrawer.classList.remove("flex");
+
+        resumeFullscreenVideo();
+
+        copyBtn.textContent = "Copy link";
+      });
+
+      shareDrawer
+        .querySelector(".share-drawer")
+        .addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+      shareLinkText.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyLink();
+      });
+
+      copyBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        copyLink();
+      });
+
+      loadVideos();
+    </script>
+    <!-- Open YouTube channel in the YouTube app when possible -->
+   <script>
+      (function () {
+        var link = document.getElementById("youtubeLink");
+        if (!link) return;
+
+        var isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent || "");
+
+        link.addEventListener("click", function (e) {
+          if (!isMobile) return; // desktop: normal new-tab link
+
+          e.preventDefault();
+          // This page runs inside an iframe. YouTube refuses to load inside
+          // iframes (blank screen), so navigate the whole page instead.
+          try {
+            window.top.location.href = link.href;
+          } catch (err) {
+            window.open(link.href, "_blank");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
